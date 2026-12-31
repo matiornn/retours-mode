@@ -1,0 +1,26 @@
+[server]
+enableStaticServing = true
+maxUploadSize = 50
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#2f6bea"
+backgroundColor = "#f1f1f1"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#141414"
+borderColor = "#dedede"
+baseRadius = "14px"
+font = "Geist, sans-serif"
+headingFont = "Geist, sans-serif"
+
+[[theme.fontFaces]]
+family = "Geist"
+url = "app/static/geist-latin-wght-normal.woff2"
+weight = "100 900"
+style = "normal"
