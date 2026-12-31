@@ -51,8 +51,8 @@ with droite:
 # --- Un dossier ---
 choix = df[df["photo"].notna()] if avec_photo else df
 with st.container(key="carte_choix"):
-    # On propose d'abord un dossier encore ouvert.
-    ouverts = [i for i, d in enumerate(choix["statut"]) if d != "Remboursé"]
+    # On propose d'abord un dossier encore à traiter.
+    ouverts = [i for i, d in enumerate(choix["statut"]) if d not in ("Remboursé", "Refusé")]
     identifiant = st.selectbox(
         "Dossier", choix["id_retour"], index=ouverts[0] if ouverts else 0,
         format_func=lambda i: f"{i} · {dossiers[i].article} · {dossiers[i].motif}"

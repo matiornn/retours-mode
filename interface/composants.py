@@ -80,11 +80,15 @@ def pilule_evolution(variation: float | None, hausse_positive: bool = True) -> s
     )
 
 
+def _remplissage(part: float, couleur: str) -> str:
+    return f'<i style="--c:{couleur};width:{min(1, part) * 100:.1f}%"></i>' if part > 0 else ""
+
+
 def jauges(lignes: list[tuple[str, str, float, str]]) -> str:
     """Barres hachurées : (nom, valeur affichée, part entre 0 et 1, couleur)."""
     return "".join(
         f'<div class="jauge"><div><span>{escape(nom)}</span><b>{escape(valeur)}</b></div>'
-        f'<div class="piste"><i style="--c:{couleur};width:{min(1, max(0, part)) * 100:.1f}%"></i></div></div>'
+        f'<div class="piste">{_remplissage(part, couleur)}</div></div>'
         for nom, valeur, part, couleur in lignes
     )
 
