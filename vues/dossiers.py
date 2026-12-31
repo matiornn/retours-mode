@@ -29,6 +29,12 @@ with st.container(horizontal=True, horizontal_alignment="distribute", vertical_a
     st.title("Dossiers", anchor=False, width="content")
     avec_photo = st.toggle("Seulement avec une photo", True)
 
+st.html(
+    '<div class="note" style="font-size:16px;max-width:900px">Cas concret : au service client, tu ouvres un retour, tu lis '
+    "l'avis, tu regardes la photo, puis tu décides de rembourser ou non. Les trois types de données du projet "
+    "sont réunis au même endroit.</div>"
+)
+
 # --- Règle commune ---
 gauche, milieu, droite = st.columns([1.6, 1, 1], gap="small")
 with gauche.container(key="carte_regle", height="stretch"):
