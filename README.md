@@ -1,0 +1,102 @@
+# ourlet · analyse des retours clients
+
+Application Streamlit qui analyse les retours d'une boutique de mode à partir de trois types de données : un tableau CSV, les avis écrits par les clients et leurs photos.
+
+Projet de groupe « Analyse multimodale avec Streamlit », cours de Marius Kwemou.
+
+![Page d'accueil](docs/accueil.png)
+
+## Lancer l'application
+
+Il faut Python 3.11 ou plus récent.
+
+```bash
+git clone https://github.com/matiornn/retours-mode.git
+cd retours-mode
+python -m venv .venv
+source .venv/bin/activate      # Windows : .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Où trouver chaque demande du sujet
+
+| Demande | Page | Code |
+|---|---|---|
+| Import CSV, valeurs manquantes, doublons, types | Données | `coeur/donnees.py` |
+| Statistiques, histogramme, boîtes, corrélations | Données | `coeur/donnees.py`, `interface/graphiques.py` |
+| Filtres numériques, catégories et dates | Données | `vues/donnees.py` |
+| Texte brut ou `.txt`, nettoyage, statistiques, sentiment | Texte | `coeur/texte.py` |
+| Images JPG et PNG, métadonnées, transformations | Images | `coeur/images.py` |
+
+Deux pages s'ajoutent au sujet :
+
+- **Accueil** : les chiffres clés d'une période, comparés à une autre.
+- **Dossiers** : un retour complet, avec sa ligne du tableau, son avis et sa photo. Elle utilise la classe `Retour`.
+
+## Organisation
+
+```
+app.py            point d'entrée et menu
+vues/             une page par fichier
+coeur/            la logique, sans Streamlit : on peut la tester seule
+interface/        style CSS, cartes et graphiques
+donnees/          retours.csv et photos
+scripts/          création de la base et des photos
+tests/            tests de la logique et de chaque page
+```
+
+## Les données
+
+Tout est fictif. `scripts/generer_donnees.py` crée 1 200 retours et `scripts/generer_photos.py` dessine 36 photos. La graine du hasard est fixe : relancer les scripts redonne les mêmes fichiers.
+
+```bash
+python scripts/generer_photos.py
+python scripts/generer_donnees.py
+```
+
+Le CSV contient des défauts volontaires, que la page Données détecte et corrige : 24 lignes en double, des valeurs manquantes, des prix écrits « 49,90 € » et des dates dans deux formats.
+
+## Notions du cours utilisées
+
+**Classes.** `Retour` suit l'exercice `Robot` :
+
+| `Robot` | `Retour` | Type |
+|---|---|---|
+| `nombre_robots` | `nombre_retours` | attribut de classe |
+| `version_firmware` | `delai_max` | attribut de classe |
+| `energie`, jamais négative | `reste_a_rembourser`, jamais négatif | attribut d'instance |
+| `travailler()` | `rembourser()` | méthode |
+| `recharger()` | `rouvrir()` | méthode |
+| `mettre_a_jour_firmware()` | `changer_delai()` | méthode de classe |
+
+Les dossiers sont créés une fois pour toute l'application. Le délai et les remboursements sont donc partagés entre les visiteurs, et reviennent à zéro au redémarrage.
+
+**Nettoyage de texte.** Les fonctions du cours sont reprises avec trois changements :
+
+- le point de `www.` est échappé dans l'expression régulière ;
+- l'apostrophe devient une espace, sinon « l'article » donne « larticle » ;
+- la liste de mots vides est plus longue.
+
+**Décorateur.** Dans `coeur/images.py`, `@transformation("Nom")` ajoute une fonction à la liste de la page Images.
+
+## Analyse de sentiment
+
+Chaque mot connu a un poids positif ou négatif. Le score tient compte de la négation (« je ne recommande pas ») et des mots comme « très » ou « trop ». Les mots vides sont gardés pour ce calcul, car « pas » en fait partie.
+
+Limites :
+
+- un mot absent du lexique ne compte pas, et l'ironie n'est pas comprise ;
+- les avis et le lexique ont été écrits pour ce projet, donc les résultats seraient moins bons sur de vrais avis ;
+- le sentiment ne donne la même réponse que la note que dans 61 % des cas, surtout parce que beaucoup d'avis à 3 étoiles sont écrits de façon négative.
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+## Crédits
+
+Police [Geist](https://github.com/vercel/geist-font), licence OFL (`static/GEIST-LICENSE.txt`).
