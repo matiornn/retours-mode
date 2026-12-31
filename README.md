@@ -8,16 +8,60 @@ Projet de groupe « Analyse multimodale avec Streamlit », cours de Marius Kwemo
 
 ## Lancer l'application
 
-Il faut Python 3.11 ou plus récent.
+Il faut [Python 3.11 ou plus récent](https://www.python.org/downloads/). Sous Windows, coche « Add python.exe to PATH » pendant l'installation.
+
+**1. Récupère le projet** : bouton vert **Code → Download ZIP** puis dézippe, ou :
 
 ```bash
 git clone https://github.com/matiornn/retours-mode.git
-cd retours-mode
-python -m venv .venv
-source .venv/bin/activate      # Windows : .venv\Scripts\activate
+```
+
+**2. Ouvre un terminal dans le dossier du projet et copie ces lignes.**
+
+Mac ou Linux :
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
+
+Windows (PowerShell ou invite de commandes) :
+
+```bat
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m streamlit run app.py
+```
+
+L'application s'ouvre dans le navigateur, à l'adresse http://localhost:8501. Pour l'arrêter : `Ctrl+C`.
+
+**Sans terminal** : double-clique sur `lancer.command` (Mac) ou `lancer.bat` (Windows). Le premier lancement installe tout et prend quelques minutes. Si Mac bloque le fichier, va dans Réglages Système → Confidentialité et sécurité → « Ouvrir quand même ».
+
+**Les fois suivantes**, une seule ligne suffit :
+
+| Mac ou Linux | Windows |
+|---|---|
+| `.venv/bin/python -m streamlit run app.py` | `.venv\Scripts\python -m streamlit run app.py` |
+
+## Les fichiers de données
+
+Tout est dans le dépôt, rien à télécharger en plus :
+
+- [`donnees/retours.csv`](donnees/retours.csv) : les retours clients ;
+- [`donnees/photos/`](donnees/photos) : les 36 photos jointes aux retours ;
+- [`donnees/exemple_avis.txt`](donnees/exemple_avis.txt) : un texte pour essayer l'import de la page Texte.
+
+Le détail des colonnes et un aperçu des photos sont dans [`donnees/README.md`](donnees/README.md).
+
+## Les pages
+
+| Données | Texte |
+|---|---|
+| ![Page Données](docs/donnees.png) | ![Page Texte](docs/texte.png) |
+| **Images** | **Dossiers** |
+| ![Page Images](docs/images.png) | ![Page Dossiers](docs/dossiers.png) |
 
 ## Où trouver chaque demande du sujet
 
@@ -32,7 +76,7 @@ streamlit run app.py
 Deux pages s'ajoutent au sujet :
 
 - **Accueil** : les chiffres clés d'une période, comparés à une autre.
-- **Dossiers** : un retour complet, avec sa ligne du tableau, son avis et sa photo. Elle utilise la classe `Retour`.
+- **Dossiers** : le cas concret. Une personne du service client ouvre un retour, lit l'avis, regarde la photo et décide de rembourser. La page réunit les trois types de données et montre la programmation objet du cours avec la classe `Retour`.
 
 ## Organisation
 
@@ -41,12 +85,12 @@ app.py            point d'entrée et menu
 vues/             une page par fichier
 coeur/            la logique, sans Streamlit : on peut la tester seule
 interface/        style CSS, cartes et graphiques
-donnees/          retours.csv et photos
+donnees/          retours.csv, photos et texte d'exemple
 scripts/          création de la base et des photos
 tests/            tests de la logique et de chaque page
 ```
 
-## Les données
+## Comment les données ont été créées
 
 Tout est fictif. `scripts/generer_donnees.py` crée 1 200 retours et `scripts/generer_photos.py` dessine 36 photos. La graine du hasard est fixe : relancer les scripts redonne les mêmes fichiers.
 
